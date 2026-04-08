@@ -1,0 +1,9 @@
+#!/bin/bash
+
+for file in ./files/*
+do
+    filename=$(basename "$file")
+    first_char=${filename:0:1}
+    folder_name=$(echo "$first_char" | tr '[:upper:]' '[:lower:]')
+    mv "$file" "./$folder_name/"
+done
